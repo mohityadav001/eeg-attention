@@ -1,0 +1,15 @@
+participants: 49
+
+== focused blocks (min / median / max)
+targets           120.00   192.00   216.00
+hit_rate            0.58     0.94     0.99
+median_rt_s         0.33     0.39     0.54
+extra_presses       1.00     8.00   110.00
+
+== shift blocks (min / median / max)
+targets           378.00   384.00   387.00
+hit_rate            0.72     0.92     0.98
+median_rt_s         0.31     0.39     0.60
+extra_presses       1.00    23.00   318.00
+
+participants under 50% hits in focused blocks: 0

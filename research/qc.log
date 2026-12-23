@@ -1,0 +1,47 @@
+
+recordings: 52
+                       min    50%     max
+task_minutes          2.10  41.50   42.50
+median_sd_uv         14.00  44.70  146.60
+median_sd_avgref_uv   9.10  29.85  102.10
+n_flagged             0.00   0.00    7.00
+corr_REye_Fp1         0.01   0.53    0.93
+corr_LEye_Fp1         0.24   0.58    0.93
+
+recordings with more than 6 flagged channels: 1
+
+most often flagged channels:
+flagged
+Fp1    17
+Fpz    15
+Fp2    11
+AF3     2
+AF4     2
+F4      2
+FC2     2
+F8      1
+
+recordings to look at:
+                              recording  median_sd_uv  median_sd_avgref_uv  n_flagged
+sub-004_task-AuditoryVisualShift_run-02          20.7                 16.1          7
+sub-008_task-AuditoryVisualShift_run-01          53.2                 57.2          5
+sub-010_task-AuditoryVisualShift_run-01          57.7                 54.4          0
+sub-011_task-AuditoryVisualShift_run-01          52.2                 39.2          0
+sub-014_task-AuditoryVisualShift_run-01          50.3                 40.8          1
+sub-015_task-AuditoryVisualShift_run-01          51.7                 34.4          0
+sub-016_task-AuditoryVisualShift_run-01          53.2                 33.3          0
+sub-017_task-AuditoryVisualShift_run-01          93.3                 57.5          2
+sub-018_task-AuditoryVisualShift_run-01         100.1                 66.0          0
+sub-019_task-AuditoryVisualShift_run-01          61.1                 40.3          0
+sub-023_task-AuditoryVisualShift_run-01          94.8                 70.8          3
+sub-024_task-AuditoryVisualShift_run-01         104.2                 74.8          0
+sub-026_task-AuditoryVisualShift_run-01          71.4                 54.6          4
+sub-028_task-AuditoryVisualShift_run-01         128.6                 90.7          0
+sub-028_task-AuditoryVisualShift_run-02         146.6                102.1          0
+sub-038_task-AuditoryVisualShift_run-01          50.2                 33.6          0
+sub-039_task-AuditoryVisualShift_run-01          72.6                 44.3          0
+sub-040_task-AuditoryVisualShift_run-01          84.5                 57.3          0
+sub-043_task-AuditoryVisualShift_run-01         108.1                 58.4          0
+sub-044_task-AuditoryVisualShift_run-01          82.8                 62.7          3
+sub-046_task-AuditoryVisualShift_run-01          60.7                 34.4          1
+sub-049_task-AuditoryVisualShift_run-01          86.6                 80.9          3

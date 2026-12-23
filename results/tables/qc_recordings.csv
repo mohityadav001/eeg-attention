@@ -1,0 +1,53 @@
+recording,task_minutes,median_sd_uv,median_sd_avgref_uv,n_flagged,flagged,corr_REye_Fp1,corr_LEye_Fp1
+sub-001_task-AuditoryVisualShift_run-01,41.1,37.7,26.2,0,,0.25,0.29
+sub-002_task-AuditoryVisualShift_run-01,41.8,18.4,10.3,1,Fp1,0.1,0.81
+sub-003_task-AuditoryVisualShift_run-01,41.6,19.0,16.0,3,Fp1 Fpz AF3,0.62,0.62
+sub-004_task-AuditoryVisualShift_run-01,2.1,20.5,16.4,5,Fp1 Fpz Fp2 AF4 F4,0.49,0.6
+sub-004_task-AuditoryVisualShift_run-02,39.6,20.7,16.1,7,Fp1 Fpz Fp2 AF3 AF4 F4 F8,0.27,0.52
+sub-005_task-AuditoryVisualShift_run-01,41.1,26.4,16.5,0,,0.41,0.8
+sub-006_task-AuditoryVisualShift_run-01,41.5,37.4,24.5,0,,0.69,0.58
+sub-007_task-AuditoryVisualShift_run-01,41.5,47.8,38.6,1,Fp1,0.88,0.69
+sub-008_task-AuditoryVisualShift_run-01,41.1,53.2,57.2,5,Fp1 Fpz Fp2 FC1 FC2,0.84,0.93
+sub-009_task-AuditoryVisualShift_run-01,41.5,38.8,22.3,2,Fp1 Fp2,0.47,0.75
+sub-010_task-AuditoryVisualShift_run-01,41.5,57.7,54.4,0,,0.91,0.75
+sub-011_task-AuditoryVisualShift_run-01,41.7,52.2,39.2,0,,0.04,0.58
+sub-012_task-AuditoryVisualShift_run-01,41.6,48.3,29.8,0,,0.7,0.63
+sub-013_task-AuditoryVisualShift_run-01,41.4,45.2,31.1,0,,0.04,0.66
+sub-014_task-AuditoryVisualShift_run-01,41.6,50.3,40.8,1,Fpz,0.75,0.83
+sub-015_task-AuditoryVisualShift_run-01,41.7,51.7,34.4,0,,0.3,0.59
+sub-016_task-AuditoryVisualShift_run-01,41.4,53.2,33.3,0,,0.54,0.6
+sub-017_task-AuditoryVisualShift_run-01,41.6,93.3,57.5,2,Fp1 Fpz,0.56,0.68
+sub-018_task-AuditoryVisualShift_run-01,41.6,100.1,66.0,0,,0.35,0.42
+sub-019_task-AuditoryVisualShift_run-01,37.3,61.1,40.3,0,,0.44,0.5
+sub-020_task-AuditoryVisualShift_run-02,41.1,39.7,29.9,0,,0.71,0.71
+sub-021_task-AuditoryVisualShift_run-02,41.5,44.2,25.4,3,Fp1 Fpz Fp2,0.61,0.35
+sub-022_task-AuditoryVisualShift_run-02,41.0,45.9,26.8,0,,0.8,0.75
+sub-023_task-AuditoryVisualShift_run-01,41.6,94.8,70.8,3,Fp1 Fpz Fp2,0.8,0.29
+sub-024_task-AuditoryVisualShift_run-01,39.5,104.2,74.8,0,,0.32,0.38
+sub-025_task-AuditoryVisualShift_run-01,41.5,33.1,25.9,0,,0.33,0.58
+sub-026_task-AuditoryVisualShift_run-01,41.6,71.4,54.6,4,Fp1 Fpz Fp2 FC2,0.92,0.48
+sub-027_task-AuditoryVisualShift_run-01,41.5,31.6,23.0,0,,0.74,0.46
+sub-028_task-AuditoryVisualShift_run-01,29.0,128.6,90.7,0,,0.73,0.46
+sub-028_task-AuditoryVisualShift_run-02,12.4,146.6,102.1,0,,0.62,0.47
+sub-029_task-AuditoryVisualShift_run-01,41.5,43.6,27.4,0,,0.44,0.63
+sub-030_task-AuditoryVisualShift_run-01,41.5,42.6,31.8,4,Fp1 Fpz Fp2 T7,0.52,0.61
+sub-031_task-AuditoryVisualShift_run-01,41.9,15.7,9.4,0,,0.01,0.53
+sub-032_task-AuditoryVisualShift_run-01,41.8,14.0,9.1,0,,0.14,0.37
+sub-033_task-AuditoryVisualShift_run-01,42.1,21.4,14.6,0,,0.74,0.43
+sub-034_task-AuditoryVisualShift_run-01,41.7,39.9,27.8,0,,0.93,0.4
+sub-035_task-AuditoryVisualShift_run-01,35.7,16.4,9.7,3,Fp1 Fpz Fp2,0.45,0.7
+sub-036_task-AuditoryVisualShift_run-01,2.1,19.5,13.5,0,,0.36,0.51
+sub-036_task-AuditoryVisualShift_run-02,39.7,23.2,16.3,0,,0.32,0.41
+sub-037_task-AuditoryVisualShift_run-01,41.4,31.5,23.6,0,,0.65,0.59
+sub-038_task-AuditoryVisualShift_run-01,41.6,50.2,33.6,0,,0.35,0.63
+sub-039_task-AuditoryVisualShift_run-01,41.5,72.6,44.3,0,,0.36,0.57
+sub-040_task-AuditoryVisualShift_run-01,41.5,84.5,57.3,0,,0.77,0.45
+sub-041_task-AuditoryVisualShift_run-01,41.6,27.2,16.7,0,,0.06,0.61
+sub-042_task-AuditoryVisualShift_run-01,41.5,42.7,26.0,1,Fpz,0.7,0.57
+sub-043_task-AuditoryVisualShift_run-01,41.5,108.1,58.4,0,,0.02,0.48
+sub-044_task-AuditoryVisualShift_run-01,42.5,82.8,62.7,3,Fp1 Fpz Fp2,0.84,0.64
+sub-045_task-AuditoryVisualShift_run-01,41.5,37.1,23.3,0,,0.88,0.48
+sub-046_task-AuditoryVisualShift_run-01,41.5,60.7,34.4,1,Fp1,0.41,0.36
+sub-047_task-AuditoryVisualShift_run-01,40.4,42.7,38.2,2,Fp1 Fpz,0.88,0.24
+sub-048_task-AuditoryVisualShift_run-01,42.5,46.0,27.4,0,,0.16,0.68
+sub-049_task-AuditoryVisualShift_run-01,41.7,86.6,80.9,3,Fp1 Fpz Fp2,0.87,0.71

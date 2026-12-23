@@ -31,3 +31,6 @@ statistics:
   alpha: 0.05
   correction: holm
   min_useful_gain: 0.02        # H3, balanced accuracy
+additions_2026_12_23:          # made before any decoding
+  task_window_s: 1.0           # after each tone or square; used for ICA and bad channels
+  hit_window_s: [0.2, 1.2]     # button press after an attended target
