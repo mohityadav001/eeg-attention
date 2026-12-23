@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+scikit-learn
+mne
+mne-bids
+pyriemann
+statsmodels
+pymatreader
+pyyaml
+pytest
+jupyterlab

@@ -1,0 +1,33 @@
+# Analysis plan v1.0, with the average-reference amendment of 2026-12-23.
+# Do not change any value after seeing a decoding score.
+seed: 42
+paths:
+  raw: data/raw/ds002893
+  derivatives: data/derivatives
+  logs: results/logs
+preprocessing:
+  sfreq_hz: 250.0              # the 10 files at 250.029 Hz are resampled to this
+  highpass_hz: 0.1
+  lowpass_hz: 40.0
+  ica_fit_highpass_hz: 1.0
+  reference: average           # over scalp EEG channels only
+  non_scalp_channels: [LM, REye, LEye]
+  epoch_s: [-0.2, 0.6]
+  baseline_s: [-0.2, 0.0]
+contrast:
+  standards: {auditory: low_tone, visual: dark_bar}
+  train_conditions: [attend_auditory, attend_visual]
+  press_exclusion_s: [-0.5, 0.8]   # around each stimulus
+exclusion:
+  min_standards_per_cell: 100
+  max_bad_scalp_channels: 6
+  min_target_detection: 0.5
+evaluation:
+  outer: leave_one_subject_out
+  inner_group_folds: 5
+  deep_model_seeds: 5
+statistics:
+  permutations: 1000
+  alpha: 0.05
+  correction: holm
+  min_useful_gain: 0.02        # H3, balanced accuracy

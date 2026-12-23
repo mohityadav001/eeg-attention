@@ -1,0 +1,46 @@
+== 1. Files
+recordings: 52 | participants: 49 | signal files present: 104
+
+== 2. Sampling rates (Hz: recordings)
+{250.0: 42, 250.029: 10}
+
+== 3. Channels
+different montages: 1
+channel types: {'EEG': 33, 'MISC': 1, 'EOG': 2}
+
+== 4. Timing
+all onsets sorted: True | largest |sample - onset*fs|: 1.0
+
+== 5. Label consistency
+labels contradicting focus_modality: 0
+shift stimuli contradicting last cue: 0
+
+== 6. Stimulus names against frequency
+task_role   frequent_stimulus  infrequent_stimulus
+event_type                                        
+dark_bar                93467                    0
+high_tone                   0                23398
+light_bar                   0                23409
+low_tone                93497                    0
+
+== 7. Standards by condition
+attention_status          attended  unattended
+condition       modality                      
+attend_auditory auditory     18666           0
+                visual           0       18668
+attend_visual   auditory         0       18505
+                visual       18499           0
+shift_attention auditory     37342       18984
+                visual       37461       18839
+
+== 8. Focused standards left after button-press exclusion
+minimum per cell:
+condition        modality
+attend_auditory  auditory    189
+                 visual      225
+attend_visual    auditory    152
+                 visual      131
+participants below 100 in any cell: 0
+
+== 9. Demographics
+groups: {'older': 30, 'younger': 19} | missing ages: 4
