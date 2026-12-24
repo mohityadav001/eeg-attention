@@ -31,3 +31,5 @@ T7 (weakly), C3 (cannot judge from amplitude).
 Original only: sub-004 run-02 AF4, F8 (steady, likely eye activity).
 Decision: keep median.
 To check in Step 5.3: noise in attend-auditory vs attend-visual blocks.
+Exclusions confirmed (24 Dec 2026): 7 of 49 have over 6 bad channels.
+Primary N = 42; all 49 exploratory. T7/T8 fail correlation in 35/33; cause unknown.

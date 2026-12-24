@@ -12,3 +12,7 @@ pymatreader
 pyyaml
 pytest
 jupyterlab
+pyprep
+python-picard
+mne-icalabel
+onnxruntime

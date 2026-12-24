@@ -6,18 +6,18 @@ paths:
   derivatives: data/derivatives
   logs: results/logs
 preprocessing:
-  sfreq_hz: 250.0              # the 10 files at 250.029 Hz are resampled to this
+  sfreq_hz: 250.0 # the 10 files at 250.029 Hz are resampled to this
   highpass_hz: 0.1
   lowpass_hz: 40.0
   ica_fit_highpass_hz: 1.0
-  reference: average           # over scalp EEG channels only
+  reference: average # over scalp EEG channels only
   non_scalp_channels: [LM, REye, LEye]
   epoch_s: [-0.2, 0.6]
   baseline_s: [-0.2, 0.0]
 contrast:
-  standards: {auditory: low_tone, visual: dark_bar}
+  standards: { auditory: low_tone, visual: dark_bar }
   train_conditions: [attend_auditory, attend_visual]
-  press_exclusion_s: [-0.5, 0.8]   # around each stimulus
+  press_exclusion_s: [-0.5, 0.8] # around each stimulus
 exclusion:
   min_standards_per_cell: 100
   max_bad_scalp_channels: 6
@@ -30,7 +30,22 @@ statistics:
   permutations: 1000
   alpha: 0.05
   correction: holm
-  min_useful_gain: 0.02        # H3, balanced accuracy
-additions_2026_12_23:          # made before any decoding
-  task_window_s: 1.0           # after each tone or square; used for ICA and bad channels
-  hit_window_s: [0.2, 1.2]     # button press after an attended target
+  min_useful_gain: 0.02 # H3, balanced accuracy
+additions_2026_12_23: # made before any decoding
+  task_window_s: 1.0 # after each tone or square; used for ICA and bad channels
+  hit_window_s: [0.2, 1.2] # button press after an attended target
+bad_channels:                  # PREP criteria; fixed before running
+  detect_highpass_hz: 1.0
+  deviation_z: 5.0
+  hf_noise_z: 5.0
+  correlation_window_s: 1.0
+  correlation_min: 0.4
+  correlation_bad_fraction: 0.01
+  frontal_channels: [Fp1, Fpz, Fp2, AF3, AF4]
+ica:                           # provisional until the pilot review, then frozen
+  decim: 2                     # fit on every 2nd sample (125 Hz)
+  reject_uv: 500               # leave out 1 s pieces with a larger peak-to-peak
+  eye_band_hz: [1.0, 10.0]     # band used to compare components with eye channels
+  eye_r_min: 0.5
+  eye_channels: [REye, LEye]
+  front_channels: [Fp1, Fpz, Fp2, AF3, AF4, F7, F8]
