@@ -1,14 +1,17 @@
-"""ICA on task periods, and a fixed rule for picking eye components."""
+"""ICA on task periods, a fixed rule for eye components, and a blink check."""
 import mne
 import numpy as np
+from scipy.signal import find_peaks
 
 from eegattn.preprocessing.channels import task_mask
 
+FRONT_POLE = ["Fp1", "Fpz", "Fp2"]
+
 
 def pick_eye_components(r_max, peaks, r_min, front):
-    """Remove a component only if it follows an eye channel AND is strongest at the front.
+    """Remove a component only if it follows an eye signal AND is strongest at the front.
 
-    Returns (remove, review): review = follows an eye channel but peaks elsewhere.
+    Returns (remove, review): review = follows an eye signal but peaks elsewhere.
     """
     hits = [i for i, r in enumerate(r_max) if r >= r_min]
     remove = [i for i in hits if peaks[i] in front]
@@ -34,13 +37,67 @@ def fit_ica(raw, settings, window_s, seed):
     return ica, slow_removed, mask
 
 
-def eye_correlations(ica, slow_removed, mask, settings):
-    """|r| between every component and every eye channel, in the eye band."""
+def eye_signal_correlations(ica, slow_removed, mask, settings):
+    """|r| between every component and each (front channel - eye channel) signal.
+
+    Subtracting cancels what the two share, such as noise on the reference.
+    Returns (signal names, array of components x signals).
+    """
+    names, signals = [], []
+    for eye, fronts in settings["eye_pairs"].items():
+        front = next(c for c in fronts if c in ica.ch_names)
+        names.append(f"{front}-{eye}")
+        signals.append(slow_removed.get_data(picks=[front])[0]
+                       - slow_removed.get_data(picks=[eye])[0])
     low, high = settings["eye_band_hz"]
     sfreq = slow_removed.info["sfreq"]
     sources = ica.get_sources(slow_removed).get_data()
-    eyes = slow_removed.get_data(picks=settings["eye_channels"])
     sources = mne.filter.filter_data(sources, sfreq, low, high, verbose="error")[:, mask]
-    eyes = mne.filter.filter_data(eyes, sfreq, low, high, verbose="error")[:, mask]
+    signals = mne.filter.filter_data(np.array(signals), sfreq, low, high, verbose="error")[:, mask]
     n = len(sources)
-    return np.abs(np.nan_to_num(np.corrcoef(sources, eyes)[:n, n:]))
+    return names, np.abs(np.nan_to_num(np.corrcoef(sources, signals)[:n, n:]))
+
+
+def find_blinks(slow_removed, front, mask):
+    """Large positive peaks on the front-pole channels, found without any eye channel.
+
+    Returns (peak samples, mask of task samples at least 1 s from anything blink-like).
+    """
+    sfreq = slow_removed.info["sfreq"]
+    x = mne.filter.filter_data(slow_removed.get_data(picks=front).mean(axis=0),
+                               sfreq, 1.0, 10.0, verbose="error")
+    spread = 1.4826 * np.median(np.abs(x[mask] - np.median(x[mask])))
+    half = int(0.4 * sfreq)
+
+    def peaks_above(k):
+        found = find_peaks(x, height=k * spread, distance=int(0.5 * sfreq))[0]
+        return found[mask[found] & (found > half) & (found < len(x) - half)]
+
+    away = mask.copy()
+    for p in peaks_above(3):
+        away[max(p - int(sfreq), 0): p + int(sfreq)] = False
+    return peaks_above(4), away
+
+
+def blink_check(before, after, front, blinks, away):
+    """(% of the average blink left, % of variance removed away from blinks).
+
+    before and after must share the same reference.
+    """
+    sfreq = before.info["sfreq"]
+    half = int(0.4 * sfreq)
+
+    def average(raw):
+        signal = mne.filter.filter_data(raw.get_data(picks=front).mean(axis=0),
+                                        sfreq, 1.0, 10.0, verbose="error")
+        mean = np.mean([signal[p - half: p + half] for p in blinks], axis=0)
+        return mean - mean[: int(0.15 * sfreq)].mean()
+
+    left = np.nan
+    if len(blinks):
+        left = 100 * abs(average(after)[half]) / abs(average(before)[half])
+    good = mne.pick_types(before.info, eeg=True, exclude="bads")
+    original = before.get_data(picks=good)[:, away]
+    change = original - after.get_data(picks=good)[:, away]
+    other = 100 * np.mean(change.var(axis=1) / original.var(axis=1))
+    return float(left), float(other)

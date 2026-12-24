@@ -47,6 +47,17 @@ def bipolar_choice(ica, hp, mask):
                                settings["front_channels"])[0]
 
 
+def recorded_eye_choice(ica, hp, mask):
+    """Method A: compare components with the eye channels as recorded."""
+    sfreq, band = hp.info["sfreq"], settings["eye_band_hz"]
+    sources = mne.filter.filter_data(ica.get_sources(hp).get_data(), sfreq, *band)[:, mask]
+    eyes = mne.filter.filter_data(hp.get_data(picks=settings["eye_channels"]), sfreq, *band)[:, mask]
+    r = np.abs(np.corrcoef(sources, eyes)[: len(sources), len(sources):])
+    peaks = [ica.ch_names[i] for i in np.abs(ica.get_components()).argmax(axis=0)]
+    return pick_eye_components(r.max(axis=1), peaks, settings["eye_r_min"],
+                               settings["front_channels"])[0]
+
+
 def iclabel_method(hp_avg, mask):
     """Method C: refit on average-referenced task data, keep ICLabel's eye class."""
     picks = mne.pick_types(hp_avg.info, eeg=True, exclude="bads")
@@ -83,7 +94,7 @@ def process(subject):
         data = ica_a.apply(hp.copy(), exclude=components) if components else hp.copy()
         return data.set_eeg_reference("average")
 
-    saved, ica_a.exclude = list(ica_a.exclude), []
+    saved, ica_a.exclude = recorded_eye_choice(ica_a, hp, mask), []
     cleaned = {
         "A eye channels": (len(saved), clean_with(saved)),
         "B front-minus-eye": (len(chosen_b), clean_with(chosen_b)),

@@ -1,4 +1,7 @@
-from eegattn.preprocessing.ica import pick_eye_components
+import mne
+import numpy as np
+
+from eegattn.preprocessing.ica import blink_check, pick_eye_components
 
 FRONT = ["Fp1", "Fp2"]
 
@@ -13,3 +16,18 @@ def test_non_front_match_is_only_reviewed():
 
 def test_front_component_not_following_eyes_is_kept():
     assert pick_eye_components([0.3], ["Fp2"], 0.5, FRONT) == ([], [])
+
+
+def test_blink_check_tells_kept_from_removed():
+    noise = np.random.default_rng(0).normal(0, 1e-6, (2, 5000))
+    with_blinks = noise.copy()
+    peaks = np.arange(500, 4500, 500)
+    for p in peaks:
+        with_blinks[0, p - 50: p + 50] += np.hanning(100) * 100e-6
+    info = mne.create_info(["Fp1", "Pz"], 250.0, "eeg")
+    before = mne.io.RawArray(with_blinks, info, verbose="error")
+    cleaned = mne.io.RawArray(noise, info, verbose="error")
+    away = np.zeros(5000, dtype=bool)
+    away[:200] = True
+    assert blink_check(before, before, ["Fp1"], peaks, away)[0] == 100
+    assert blink_check(before, cleaned, ["Fp1"], peaks, away)[0] < 5

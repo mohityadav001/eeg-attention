@@ -42,10 +42,14 @@ bad_channels:                  # PREP criteria; fixed before running
   correlation_min: 0.4
   correlation_bad_fraction: 0.01
   frontal_channels: [Fp1, Fpz, Fp2, AF3, AF4]
-ica:                           # provisional until the pilot review, then frozen
+ica:                           # frozen 2026-12-24, before any decoding (method B)
   decim: 2                     # fit on every 2nd sample (125 Hz)
   reject_uv: 500               # leave out 1 s pieces with a larger peak-to-peak
-  eye_band_hz: [1.0, 10.0]     # band used to compare components with eye channels
+  eye_band_hz: [1.0, 10.0]     # band used to compare components with eye signals
   eye_r_min: 0.5
+  eye_pairs:                   # eye channel: front channels to subtract it from, first good one
+    LEye: [Fp1, Fpz, Fp2, AF3, AF4]
+    REye: [Fp2, Fpz, Fp1, AF4, AF3]
   eye_channels: [REye, LEye]
   front_channels: [Fp1, Fpz, Fp2, AF3, AF4, F7, F8]
+  blink_left_max_pct: 20       # above this, review the participant

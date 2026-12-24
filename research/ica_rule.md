@@ -5,4 +5,10 @@ Decision rule, written before results: a method passes if at most 20% of the bli
 is left in all three. Among passing methods, take the one removing least other
 activity. If none passes, revisit. No decoding score is used.
 ## Result
-(to fill in)
+A failed (sub-001: 99.9% of the blink left). B and C passed.
+Blink left % (001/003/004): B 4.5/3.1/2.5; C 4.0/0.2/13.9.
+Other activity removed %: B 7.3/17.5/20.4 (mean 15.1); C 9.3/20.9/8.2 (mean 12.8).
+The rule did not say how to combine participants: C is lower on average, B in two of three.
+Chosen: B. Known weakness: it still depends on the eye channels.
+Full run: review anyone with over 20% blink left, nothing removed, or more than 3 removed.
+Any change to the method applies to all participants.
