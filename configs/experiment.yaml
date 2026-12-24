@@ -53,3 +53,4 @@ ica:                           # frozen 2026-12-24, before any decoding (method 
   eye_channels: [REye, LEye]
   front_channels: [Fp1, Fpz, Fp2, AF3, AF4, F7, F8]
   blink_left_max_pct: 20       # above this, review the participant
+  matching_map_r: 0.95         # also remove front components with a removed one's map

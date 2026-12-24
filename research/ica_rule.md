@@ -19,3 +19,16 @@ The pilots used 90-96%, so they did not show it.
 Change: skip the 1% of 1 s pieces with the largest swing, set per recording. All 49 are refitted.
 Accept, written before results: on sub-018, 024, 028 and 043, at most 20% blink left and
 at most 3 components removed. Otherwise revisit. No decoding score is used.
+Result: passed. Blink left 018 2.1%, 024 0.6%, 028 2.5%, 043 3.8%, one component each.
+Still flagged: 011 (23.0%), 039 (nothing removed). To review after the full run.
+
+## Matching-map rule (24 December 2026, before any decoding)
+Found: in sub-008 the blink was split over three components; removing two raised beta by 241%.
+5 of 49 changed alpha or beta by more than 10% away from blinks (003, 008, 010, 014, 043).
+Change: also remove front components whose map matches a removed one (|r| >= 0.95).
+Pass rule, written before the test: 008 passes; nobody who passed before fails after.
+Result: passed. Matches in 008, 010, 012, 027; all four then had at most 3.8% blink left
+and alpha and beta within 10%.
+Accepted after review (a judgement made after seeing the numbers):
+sub-003, 014, 043: beta changes by 13-14%. sub-011: 23.0% blink left.
+sub-039: nothing removed, no clear blinks; already excluded from the primary analysis.

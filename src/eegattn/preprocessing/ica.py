@@ -18,6 +18,20 @@ def pick_eye_components(r_max, peaks, r_min, front):
     return remove, [i for i in hits if i not in remove]
 
 
+def add_matching_maps(maps, remove, peaks, front, min_r):
+    """Add front components whose scalp map nearly matches a removed one.
+
+    One eye source can be split over several components; removing only some
+    of them can add noise. maps is channels x components.
+    """
+    if not remove:
+        return []
+    r = np.abs(np.corrcoef(maps.T))
+    twins = [j for j in range(maps.shape[1])
+             if j not in remove and peaks[j] in front and any(r[i, j] >= min_r for i in remove)]
+    return sorted(remove + twins)
+
+
 def quiet_pieces(data, step, worst_pct):
     """Cut data into pieces of `step` samples and drop the worst_pct % with the largest swing.
 

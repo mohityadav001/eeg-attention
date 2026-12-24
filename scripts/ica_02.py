@@ -16,7 +16,7 @@ import pandas as pd
 
 from eegattn.config import load_config
 from eegattn.logging_utils import get_logger
-from eegattn.preprocessing.ica import (FRONT_POLE, blink_check, eye_signal_correlations,
+from eegattn.preprocessing.ica import (FRONT_POLE, add_matching_maps, blink_check, eye_signal_correlations,
                                        find_blinks, fit_ica, pick_eye_components)
 from eegattn.seeds import set_seed
 
@@ -86,6 +86,9 @@ def process(subject):
     peaks = [ica.ch_names[i] for i in np.abs(ica.get_components()).argmax(axis=0)]
     remove, review = pick_eye_components(r.max(axis=1), peaks, settings["eye_r_min"],
                                          settings["front_channels"])
+    remove = add_matching_maps(ica.get_components(), remove, peaks,
+                               settings["front_channels"], settings["matching_map_r"])
+    review = [i for i in review if i not in remove]
 
     # Check the result on data with the same average reference before and after
     before = slow_removed.copy().set_eeg_reference("average")

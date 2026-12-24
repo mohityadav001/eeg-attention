@@ -38,3 +38,14 @@ def test_quiet_pieces_drops_only_the_jump_at_any_scale():
     data[1, 5000:5100] += 1000
     for scale in (1, 50):
         assert quiet_pieces(data * scale, 250, 1).shape == (3, 99 * 250)
+
+
+def test_matching_maps_adds_only_front_copies():
+    from eegattn.preprocessing.ica import add_matching_maps
+
+    maps = np.random.default_rng(0).normal(size=(10, 4))
+    maps[:, 1] = -2 * maps[:, 0]          # same map, flipped, peaks at the front
+    maps[:, 3] = maps[:, 0]               # same map but peaks elsewhere
+    peaks = ["Fp1", "Fpz", "Fp1", "Pz"]
+    assert add_matching_maps(maps, [0], peaks, FRONT + ["Fpz"], 0.95) == [0, 1]
+    assert add_matching_maps(maps, [], peaks, FRONT, 0.95) == []
