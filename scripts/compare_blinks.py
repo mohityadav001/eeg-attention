@@ -70,7 +70,7 @@ def iclabel_method(hp_avg, mask):
         method="picard", fit_params=dict(ortho=False, extended=True),
         max_iter=1000, random_state=cfg["seed"])
     ica.fit(task, decim=settings["decim"], tstep=1.0,
-            reject=dict(eeg=settings["reject_uv"] * 1e-6))
+            reject=dict(eeg=500e-6))  # limit in force when the comparison was run
     labels = label_components(task, ica, method="iclabel")["labels"]
     ica.exclude = [i for i, label in enumerate(labels) if label == "eye blink"]
     return ica

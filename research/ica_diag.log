@@ -1,0 +1,27 @@
+.................................................
+
+flagged participants and pilots:
+subject  used_pct  typical_sd_uv  blink_uv  n_removed  blink_left_pct                   flags
+    018         0            100      1730          2            86.0              blink_left
+    043         0            108       853          1            91.7              blink_left
+    028         2            128      1744          6             7.9            many_removed
+    024         4            104      1201          4             8.3            many_removed
+    039        30             71       206          0           100.0 blink_left none_removed
+    011        79             52       171          1            23.3              blink_left
+    004        90             21       399          2             2.5                        
+    003        93             20       160          2             3.1                        
+    048        95             46       206          4            16.6            many_removed
+    001        96             38       490          2             4.5                        
+
+data used by the ICA fit (%):
+count     49.0
+mean      68.0
+std       31.0
+min        0.0
+25%       45.0
+50%       80.0
+75%       93.0
+max      100.0
+
+participants with less than 70% used: 18
+rank correlation, data used vs blink left: -0.22

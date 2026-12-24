@@ -18,6 +18,18 @@ def pick_eye_components(r_max, peaks, r_min, front):
     return remove, [i for i in hits if i not in remove]
 
 
+def quiet_pieces(data, step, worst_pct):
+    """Cut data into pieces of `step` samples and drop the worst_pct % with the largest swing.
+
+    The limit comes from the recording itself, so it does not depend on its scale.
+    """
+    n = data.shape[1] // step
+    pieces = data[:, : n * step].reshape(len(data), n, step)
+    swing = np.ptp(pieces, axis=2).max(axis=0)
+    keep = swing <= np.percentile(swing, 100 - worst_pct, method="lower")
+    return pieces[:, keep].reshape(len(data), -1)
+
+
 def fit_ica(raw, settings, window_s, seed):
     """Fit ICA on good scalp channels. Does not change raw."""
     picks = mne.pick_types(raw.info, eeg=True, exclude="bads")
@@ -26,14 +38,14 @@ def fit_ica(raw, settings, window_s, seed):
     mask = task_mask(raw.annotations.onset, raw.annotations.description,
                      raw.n_times, raw.info["sfreq"], window_s)
     data = slow_removed.get_data(picks=names)[:, mask]
-    task = mne.io.RawArray(data, mne.pick_info(raw.info, picks), verbose="error")
+    kept = quiet_pieces(data, int(round(raw.info["sfreq"])), settings["reject_worst_pct"])
+    task = mne.io.RawArray(kept, mne.pick_info(raw.info, picks), verbose="error")
 
     ica = mne.preprocessing.ICA(
         n_components=int(np.linalg.matrix_rank(data * 1e6)),
         method="picard", fit_params=dict(ortho=False, extended=True),
         max_iter=1000, random_state=seed)
-    ica.fit(task, decim=settings["decim"], tstep=1.0,
-            reject=dict(eeg=settings["reject_uv"] * 1e-6), verbose="error")
+    ica.fit(task, decim=settings["decim"], verbose="error")
     return ica, slow_removed, mask
 
 

@@ -1,7 +1,7 @@
 import mne
 import numpy as np
 
-from eegattn.preprocessing.ica import blink_check, pick_eye_components
+from eegattn.preprocessing.ica import blink_check, pick_eye_components, quiet_pieces
 
 FRONT = ["Fp1", "Fp2"]
 
@@ -31,3 +31,10 @@ def test_blink_check_tells_kept_from_removed():
     away[:200] = True
     assert blink_check(before, before, ["Fp1"], peaks, away)[0] == 100
     assert blink_check(before, cleaned, ["Fp1"], peaks, away)[0] < 5
+
+
+def test_quiet_pieces_drops_only_the_jump_at_any_scale():
+    data = np.random.default_rng(0).normal(0, 1.0, (3, 100 * 250))
+    data[1, 5000:5100] += 1000
+    for scale in (1, 50):
+        assert quiet_pieces(data * scale, 250, 1).shape == (3, 99 * 250)

@@ -44,7 +44,7 @@ bad_channels:                  # PREP criteria; fixed before running
   frontal_channels: [Fp1, Fpz, Fp2, AF3, AF4]
 ica:                           # frozen 2026-12-24, before any decoding (method B)
   decim: 2                     # fit on every 2nd sample (125 Hz)
-  reject_uv: 500               # leave out 1 s pieces with a larger peak-to-peak
+  reject_worst_pct: 1          # leave out the 1% of 1 s pieces with the largest swing
   eye_band_hz: [1.0, 10.0]     # band used to compare components with eye signals
   eye_r_min: 0.5
   eye_pairs:                   # eye channel: front channels to subtract it from, first good one

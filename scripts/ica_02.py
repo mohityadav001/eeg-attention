@@ -21,7 +21,7 @@ from eegattn.preprocessing.ica import (FRONT_POLE, blink_check, eye_signal_corre
 from eegattn.seeds import set_seed
 
 mne.set_log_level("ERROR")
-METHOD = "front_minus_eye"
+METHOD = "front_minus_eye_v2"
 cfg = load_config()
 settings = cfg["ica"]
 window_s = cfg["additions_2026_12_23"]["task_window_s"]
@@ -118,7 +118,8 @@ def process(subject):
     row = {"subject": subject, "method": METHOD, "n_components": len(peaks),
            "n_removed": len(remove), "n_review": len(review), "n_blinks": len(blinks),
            "blink_left_pct": round(left, 1), "other_removed_pct": round(other, 1),
-           "iterations": int(ica.n_iter_), "flags": " ".join(flags)}
+           "iterations": int(ica.n_iter_),
+           "used_pct": round(100 * ica.n_samples_ / np.ceil(mask.sum() / settings["decim"])), "flags": " ".join(flags)}
 
     plot_components(ica, table, subject)
     plot_before_after(before, after, blinks, front, len(remove), subject)
@@ -150,7 +151,7 @@ else:
     rows = [process(target)]
 
 summary = pd.DataFrame(rows)
-columns = ["subject", "n_removed", "n_blinks", "blink_left_pct", "other_removed_pct", "flags"]
+columns = ["subject", "used_pct", "n_removed", "n_blinks", "blink_left_pct", "other_removed_pct", "flags"]
 if target == "all":
     summary.to_csv("results/tables/ica_summary_all.csv", index=False)
     print("\nparticipants:", len(summary))

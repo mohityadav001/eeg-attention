@@ -12,3 +12,10 @@ The rule did not say how to combine participants: C is lower on average, B in tw
 Chosen: B. Known weakness: it still depends on the eye channels.
 Full run: review anyone with over 20% blink left, nothing removed, or more than 3 removed.
 Any change to the method applies to all participants.
+
+## Fit limit (24 December 2026, before any decoding)
+Found: the fixed 500 uV limit left 0-4% of task data for sub-018, 024, 028, 043; 18 of 49 under 70%.
+The pilots used 90-96%, so they did not show it.
+Change: skip the 1% of 1 s pieces with the largest swing, set per recording. All 49 are refitted.
+Accept, written before results: on sub-018, 024, 028 and 043, at most 20% blink left and
+at most 3 components removed. Otherwise revisit. No decoding score is used.
