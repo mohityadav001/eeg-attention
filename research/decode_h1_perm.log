@@ -1,0 +1,6 @@
+participants: 42 | feature: binmean | permutations: 1000 | jobs: 8 | fixed C: 0.1
+observed group-mean balanced accuracy (fixed C): 0.5635
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  8.0min
+[Parallel(n_jobs=8)]: Done   9 tasks      | elapsed: 15.5min
+[Parallel(n_jobs=8)]: Done  16 tasks      | elapsed: 16.2min
