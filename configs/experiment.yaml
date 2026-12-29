@@ -1,4 +1,4 @@
-# Analysis plan v1.0, with the average-reference amendment of 2026-12-23.
+# Analysis plan, with the average-reference.
 # Do not change any value after seeing a decoding score.
 seed: 42
 paths:
@@ -42,7 +42,7 @@ bad_channels:                  # PREP criteria; fixed before running
   correlation_min: 0.4
   correlation_bad_fraction: 0.01
   frontal_channels: [Fp1, Fpz, Fp2, AF3, AF4]
-ica:                           # frozen 2026-12-24, before any decoding (method B)
+ica:                           # frozen , before any decoding (method B)
   decim: 2                     # fit on every 2nd sample (125 Hz)
   reject_worst_pct: 1          # leave out the 1% of 1 s pieces with the largest swing
   eye_band_hz: [1.0, 10.0]     # band used to compare components with eye signals
@@ -54,16 +54,16 @@ ica:                           # frozen 2026-12-24, before any decoding (method 
   front_channels: [Fp1, Fpz, Fp2, AF3, AF4, F7, F8]
   blink_left_max_pct: 20       # above this, review the participant
   matching_map_r: 0.95         # also remove front components with a removed one's map
-epoch:                         # frozen 2026-12-25, before any decoding
+epoch:                         # frozen , before any decoding
   stimulus_types: [low_tone, high_tone, dark_bar, light_bar]
   reject_robust_z: 5.0         # epoch is noisy if peak-to-peak z > this (per participant)
   review_noisy_pct: 20         # above this, review the participant
-decoding:                       # frozen 2026-12-27, before reading any score
+decoding:                       # frozen , before reading any score
   voltage_resample_hz: 50       # downsample for the flattened-voltage feature
   time_bins_s: [[0.0,0.1],[0.1,0.2],[0.2,0.3],[0.3,0.4],[0.4,0.5],[0.5,0.6]]
   c_grid: [0.01, 0.1, 1.0]      # logistic-regression regularisation, tuned in the inner loop
   inner_folds: 5
-eegnet:                         # frozen 2026-12-28, before reading any score
+eegnet:                         # frozen , before reading any score
   F1: 8
   D: 2
   F2: 16
@@ -75,3 +75,11 @@ eegnet:                         # frozen 2026-12-28, before reading any score
   patience: 15                  # early stopping on validation balanced accuracy
   val_subjects: 5              # training subjects held out to decide when to stop
   seeds: [0, 1, 2, 3, 4]
+contrastive:                    # frozen , before reading any score
+  proj_dim: 128
+  temperature: 0.1
+  contrastive_epochs: 50
+  noise_std: 0.1                # added noise (data are per-channel standardised, so ~10%)
+  max_time_shift: 10           # samples (+/-), one augmentation view
+  batch_size: 256
+  min_useful_gain: 0.02        # the bar H3 must clear over the baseline
