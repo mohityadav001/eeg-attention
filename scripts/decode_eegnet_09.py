@@ -1,4 +1,4 @@
-"""Step 7.3a: EEGNet deep baseline, attended vs ignored, leave-one-subject-out.
+"""EEGNet deep baseline, attended vs ignored, leave-one-subject-out.
 
 One model per LOSO fold is trained on the pooled attended-vs-ignored task (both
 modalities) from the training participants, with a few training participants held

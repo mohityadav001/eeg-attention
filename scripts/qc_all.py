@@ -1,4 +1,4 @@
-"""Step 4.2: quality checks on all recordings, task periods only. Reads only."""
+"""quality checks on all recordings, task periods only."""
 from pathlib import Path
 
 import mne

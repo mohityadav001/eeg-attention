@@ -1,8 +1,7 @@
-"""Step 7.1: H1 baseline decoding, attended vs ignored, across subjects.
+"""H1 baseline decoding, attended vs ignored, across subjects.
 
 Runs two feature sets (flattened voltages, per-channel time-bin means) through the
-same leave-one-subject-out logistic regression and compares them. Exploratory
-significance here is a quick signed-rank test; the frozen permutation test is 7.1b.
+same leave-one-subject-out logistic regression and compares them.
 Usage: python scripts/decode_07.py
 """
 from pathlib import Path

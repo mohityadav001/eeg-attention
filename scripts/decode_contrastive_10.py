@@ -1,9 +1,9 @@
-"""Step 7.3b: supervised-contrastive EEGNet vs the cross-entropy baseline (H3).
+"""supervised-contrastive EEGNet vs the cross-entropy baseline (H3).
 
-Same encoder and the same leave-one-subject-out folds as 7.3a, but the encoder is
+Same encoder and the same leave-one-subject-out folds, but the encoder is
 trained with a supervised contrastive loss, then a linear classifier is fit on its
-frozen embeddings. Compared per participant with the 7.3a baseline by a paired
-sign-flip test; the gain must clear the frozen 0.02 bar to count as useful.
+frozen embeddings. Compared per participant with the baseline by a paired
+sign-flip test.
 Usage:
   python scripts/decode_contrastive_10.py
   python scripts/decode_contrastive_10.py --seeds 1 --contrastive-epochs 2 --limit-subjects 6

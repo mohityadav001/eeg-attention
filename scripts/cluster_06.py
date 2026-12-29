@@ -1,4 +1,4 @@
-"""Step 6.2: where and when is the attention effect reliable? Exploratory.
+"""where and when is the attention effect reliable? Exploratory.
 
 A spatio-temporal cluster permutation test on the per-participant difference
 (attended - ignored), testing it against zero across the primary participants.

@@ -1,6 +1,6 @@
 """Compare bad-channel detection on the original and median reference. Saves no EEG.
 
-Usage: python scripts/compare_reference.py 004      (or: all)
+Usage: python scripts/compare_reference.py 004 (or: all)
 """
 import sys
 from pathlib import Path

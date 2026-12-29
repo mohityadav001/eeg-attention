@@ -1,4 +1,4 @@
-"""Step 5.1: combine runs, resample, find bad channels, filter.
+"""combine runs, resample, find bad channels, filter.
 
 Usage: python scripts/preprocess_01.py 004      (one participant)
        python scripts/preprocess_01.py all

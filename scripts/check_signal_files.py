@@ -1,4 +1,4 @@
-"""Step 2.3: compare the EEGLAB .set files with the BIDS tables. Reads only."""
+"""compare the EEGLAB .set files with the BIDS tables."""
 import sys
 from pathlib import Path
 

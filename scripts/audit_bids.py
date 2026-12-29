@@ -1,4 +1,4 @@
-"""Step 2.2: audit ds002893 metadata, channels and events. Reads only; never edits raw data."""
+"""audit ds002893 metadata, channels and events."""
 import json
 import sys
 from collections import Counter

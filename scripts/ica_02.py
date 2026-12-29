@@ -1,4 +1,4 @@
-"""Step 5.2: fit ICA, mark eye components, check how much blink is left.
+"""fit ICA, mark eye components, check how much blink is left.
 
 Usage: python scripts/ica_02.py 001      (or: all; finished participants are reused)
 """

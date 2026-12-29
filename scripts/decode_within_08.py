@@ -1,4 +1,4 @@
-"""Step 7.2: H2, is decoding within one person easier than across people?
+"""H2, is decoding within one person easier than across people?
 
 Within-subject: train on a person's own blocks, test on a held-out block of theirs
 (whole blocks held out, so adjacent correlated trials don't leak). Cross-subject: for

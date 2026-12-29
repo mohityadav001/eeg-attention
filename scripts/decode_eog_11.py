@@ -1,6 +1,6 @@
-"""Step 7.4: EOG-only control for H1.
+"""EOG-only control for H1.
 
-Same leave-one-subject-out baseline as 7.1 (per-channel time-bin means, logistic
+Same leave-one-subject-out baseline as (per-channel time-bin means, logistic
 regression), but the features come ONLY from the two eye channels. If attention
 decodes about as well from the eyes as from the scalp, the headline could be driven
 by residual eye activity; if it is near chance, H1 is a cortical effect.

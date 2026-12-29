@@ -1,7 +1,7 @@
-"""Step 7.1b: confirmatory permutation test for H1 (per-channel time-bin means).
+"""confirmatory permutation test for H1 (per-channel time-bin means).
 
 The statistic is the group-mean, per-participant balanced accuracy of the
-leave-one-subject-out baseline, with C fixed (not tuned) so 1000 re-runs are
+leave-one-subject-out baseline, so 1000 re-runs are
 feasible. The null shuffles the attended/ignored labels WITHIN each participant
 and re-runs the whole LOSO; a real cross-subject signal cannot survive that.
 

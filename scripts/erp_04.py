@@ -1,4 +1,4 @@
-"""Step 6.1: grand-average attended vs ignored ERP, same stimulus. Exploratory.
+"""grand-average attended vs ignored ERP, same stimulus. Exploratory.
 
 For each standard, attended and ignored epochs differ only in whether that
 modality was the focus, so the difference isolates attention, not the stimulus.

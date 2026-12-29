@@ -1,4 +1,4 @@
-"""Step 5.3: make cleaned, flagged epochs. Writes new EEG under data/derivatives/epochs.
+"""make cleaned, flagged epochs. Writes new EEG under data/derivatives/epochs.
 
 Usage: python scripts/epoch_03.py 001      (or: all; finished participants are reused)
 """
