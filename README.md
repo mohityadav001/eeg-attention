@@ -43,23 +43,23 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-lock.txt
 pip install -e .
 
-# 2. verify the dataset (Phase 2)
+# 2. verify the dataset
 python scripts/audit_bids.py
 python scripts/check_signal_files.py
 
-# 3. raw inspection / QC (Phase 4)
+# 3. raw inspection / QC
 python scripts/qc_all.py
 
-# 4. preprocessing (Phase 5): bad channels -> ICA -> epochs
+# 4. preprocessing: bad channels -> ICA -> epochs
 python scripts/preprocess_01.py all      # filter, find bad channels
 python scripts/ica_02.py all             # remove eye components
 python scripts/epoch_03.py all           # clean, flagged epochs
 
-# 5. first look (Phase 6, exploratory)
+# 5. first look (exploratory)
 python scripts/erp_04.py                 # grand-average attention ERP
 python scripts/cluster_06.py             # cluster permutation test
 
-# 6. decoding (Phase 7, confirmatory)
+# 6. decoding (confirmatory)
 python scripts/decode_07.py              # H1 baseline (logistic regression)
 python scripts/decode_perm_07b.py        # H1 permutation test (CPU, many cores)
 python scripts/decode_within_08.py       # H2 within vs cross
@@ -71,7 +71,7 @@ python scripts/decode_eog_11.py          # EOG-only control
 python scripts/decode_identity_12.py     # subject-identity probe
 ```
 
-Outputs are written to `data/derivatives/` (intermediate EEG), `results/tables/` and `results/figures/`. Runs are reproducible: all randomness is seeded in `configs/experiment.yaml`.
+Outputs are written to `data/derivatives/` (intermediate EEG), `results/tables/`(not in this repository) and `results/figures/ `(limited number of figures in ica and epochs subfolder). Runs are reproducible (all randomness is seeded in `configs/experiment.yaml`).
 
 **Hardware note.** Most steps run on a laptop in minutes. The H1 permutation test is CPU-bound and parallel — give it many cores (it does **not** use a GPU). The two EEGNet steps do benefit from a **GPU**.
 
