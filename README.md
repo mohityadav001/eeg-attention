@@ -71,7 +71,7 @@ python scripts/decode_eog_11.py          # EOG-only control
 python scripts/decode_identity_12.py     # subject-identity probe
 ```
 
-Outputs are written to `data/derivatives/` (intermediate EEG), `results/tables/`(not in this repository) and `results/figures/ `(limited number of figures in ica and epochs subfolder). Runs are reproducible (all randomness is seeded in `configs/experiment.yaml`).
+Outputs are written to `data/derivatives/` (intermediate EEG), `results/tables/`(limited number of tables in this repository) and `results/figures/ `(limited number of figures in ica and epochs subfolder). Runs are reproducible (all randomness is seeded in `configs/experiment.yaml`).
 
 **Hardware note.** Most steps run on a laptop in minutes. The H1 permutation test is CPU-bound and parallel — give it many cores (it does **not** use a GPU). The two EEGNet steps do benefit from a **GPU**.
 
