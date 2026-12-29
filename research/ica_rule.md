@@ -1,4 +1,4 @@
-# Choosing blink components (24 December 2026, before any decoding)
+# Choosing blink components 
 Current rule (eye channels, r >= 0.5, front peak) missed the blink in sub-001.
 Compare on sub-001, 003, 004: A eye channels; B front-minus-eye; C ICLabel "eye blink".
 Decision rule, written before results: a method passes if at most 20% of the blink
@@ -13,7 +13,7 @@ Chosen: B. Known weakness: it still depends on the eye channels.
 Full run: review anyone with over 20% blink left, nothing removed, or more than 3 removed.
 Any change to the method applies to all participants.
 
-## Fit limit (24 December 2026, before any decoding)
+## Fit limit
 Found: the fixed 500 uV limit left 0-4% of task data for sub-018, 024, 028, 043; 18 of 49 under 70%.
 The pilots used 90-96%, so they did not show it.
 Change: skip the 1% of 1 s pieces with the largest swing, set per recording. All 49 are refitted.
@@ -22,7 +22,7 @@ at most 3 components removed. Otherwise revisit. No decoding score is used.
 Result: passed. Blink left 018 2.1%, 024 0.6%, 028 2.5%, 043 3.8%, one component each.
 Still flagged: 011 (23.0%), 039 (nothing removed). To review after the full run.
 
-## Matching-map rule (24 December 2026, before any decoding)
+## Matching-map rule 
 Found: in sub-008 the blink was split over three components; removing two raised beta by 241%.
 5 of 49 changed alpha or beta by more than 10% away from blinks (003, 008, 010, 014, 043).
 Change: also remove front components whose map matches a removed one (|r| >= 0.95).

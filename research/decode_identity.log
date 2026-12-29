@@ -1,0 +1,5 @@
+
+participants: 42 | trials: 47573 | chance = 0.0238
+
+subject-identity accuracy: 0.2405  (balanced 0.2386)
+chance: 0.0238  ->  10x chance
